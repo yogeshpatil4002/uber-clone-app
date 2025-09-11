@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+
+kind: Deployment
+
+metadata:
+
+  name: uber-clone-deployment
+
+  labels:
+
+    app: uber-clone
+
+spec:
+
+  replicas: 1
+
+  selector:
+
+    matchLabels:
+
+      app: uber-clone
+
+  template:
+
+    metadata:
+
+      labels:
+
+        app: uber-clone
+
+    spec:
+
+      containers:
+
+      - name: uber-clone-app
+
+        image: yogeshpatil4002/uber-clone-app:latest
+
+        ports:
+
+        - containerPort: 3000   # Container port your app listens on
+
+      imagePullSecrets:
+
